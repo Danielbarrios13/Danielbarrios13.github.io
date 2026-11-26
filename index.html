@@ -1,603 +1,301 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Felipe Barrios Joaqui - Desarrollador Web</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Felipe Barrios · Cloud, RPA & AI</title>
+  <meta name="description" content="Desarrollador Cloud, RPA & AI Analytics en Bogotá. GCP, AWS, Python, Automation Anywhere 360, OCR con Gemini y Document AI.">
+  <meta property="og:title" content="Daniel Felipe Barrios · Desarrollador Cloud, RPA & AI Analytics">
+  <meta property="og:description" content="Portafolio: experiencia en GCP, AWS, Python, RPA e IA generativa.">
+  <meta property="og:image" content="img/daniel.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script>
+    // Aplica el tema antes de pintar para evitar parpadeo
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-tema", t);
+    })();
+  </script>
+  <style>
+    :root {
+      --fondo: #f7f8fb; --superficie: #ffffff; --borde: #e6e8ef; --texto: #0f172a; --suave: #5b6478;
+      --acento: #2563eb; --acento-2: #06b6d4; --chip: #eef2ff; --sombra: 0 10px 30px rgba(15, 23, 42, .08);
+    }
+    [data-tema="dark"] {
+      --fondo: #0a0f1c; --superficie: #111827; --borde: #1f2a3d; --texto: #e6ebf5; --suave: #94a3b8;
+      --acento: #60a5fa; --acento-2: #22d3ee; --chip: #172036; --sombra: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font-family: "Plus Jakarta Sans", system-ui, sans-serif; line-height: 1.6; transition: background .2s, color .2s; }
+    a { color: var(--acento); text-decoration: none; }
+    .contenedor { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
+    /* Navegacion */
+    nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--fondo) 80%, transparent); border-bottom: 1px solid var(--borde); }
+    nav .contenedor { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; font-size: 1.15rem; color: var(--texto); }
+    .logo span { color: var(--acento); }
+    .menu { display: flex; gap: 22px; align-items: center; }
+    .menu a { color: var(--suave); font-weight: 600; font-size: .92rem; }
+    .menu a:hover { color: var(--texto); }
+    .tema { background: var(--superficie); border: 1px solid var(--borde); color: var(--texto); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 1rem; }
+    @media (max-width: 760px) { .menu a { display: none; } }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            margin-top: 20px;
-            margin-bottom: 20px;
-        }
+    /* Hero */
+    .hero { padding: 72px 0 48px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+    .disponible { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 600; color: var(--suave); background: var(--superficie); border: 1px solid var(--borde); padding: 6px 12px; border-radius: 999px; }
+    .disponible i { color: #22c55e; font-size: .6rem; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; margin: 16px 0 12px; letter-spacing: -1px; }
+    h1 .grad { background: linear-gradient(90deg, var(--acento), var(--acento-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .rol { font-family: "JetBrains Mono", monospace; color: var(--acento); font-size: .95rem; }
+    .hero p.intro { color: var(--suave); font-size: 1.05rem; max-width: 560px; }
+    .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: .92rem; border: 1px solid var(--borde); color: var(--texto); background: var(--superficie); }
+    .btn.primario { background: var(--acento); color: #fff; border-color: transparent; }
+    .btn:hover { transform: translateY(-1px); }
+    .foto { position: relative; justify-self: center; }
+    .foto img { width: 100%; max-width: 340px; aspect-ratio: 1; object-fit: cover; border-radius: 28px; box-shadow: var(--sombra); border: 1px solid var(--borde); display: block; }
+    .foto::before { content: ""; position: absolute; inset: -14px; border-radius: 34px; background: linear-gradient(135deg, var(--acento), var(--acento-2)); opacity: .18; z-index: -1; }
+    .cifras { display: flex; gap: 28px; margin-top: 32px; flex-wrap: wrap; }
+    .cifras b { display: block; font-size: 1.6rem; }
+    .cifras span { color: var(--suave); font-size: .85rem; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } .foto { order: -1; } .foto img { max-width: 220px; } }
 
-        .header {
-            background: linear-gradient(135deg, #2c3e50, #3498db);
-            color: white;
-            text-align: center;
-            padding: 3rem 2rem;
-            position: relative;
-            overflow: hidden;
-        }
+    /* Secciones */
+    section { padding: 56px 0; }
+    .titulo { display: flex; align-items: baseline; gap: 12px; margin-bottom: 28px; }
+    .titulo h2 { font-size: 1.7rem; margin: 0; letter-spacing: -.5px; }
+    .titulo span { font-family: "JetBrains Mono", monospace; color: var(--acento); font-size: .85rem; }
+    .tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 18px; padding: 24px; box-shadow: var(--sombra); }
 
-        .header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
-            animation: float 20s infinite linear;
-        }
+    /* Experiencia */
+    .linea { display: grid; gap: 18px; }
+    .exp-cabecera { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .exp-cabecera h3 { margin: 0; font-size: 1.12rem; }
+    .exp-cabecera .empresa { color: var(--acento); font-weight: 700; }
+    .fecha { color: var(--suave); font-size: .88rem; font-weight: 600; }
+    .tarjeta ul { margin: 12px 0 0; padding-left: 18px; color: var(--suave); }
+    .tarjeta li { margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip { background: var(--chip); color: var(--texto); font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
 
-        @keyframes float {
-            0% { transform: translateX(-50px) translateY(-50px); }
-            100% { transform: translateX(50px) translateY(50px); }
-        }
+    /* Proyecto destacado */
+    .proyecto { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; }
+    .proyecto img { width: 100%; border-radius: 14px; border: 1px solid var(--borde); display: block; }
+    .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .etiqueta { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--acento); background: var(--chip); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .proyecto h3 { font-size: 1.5rem; margin: 0 0 8px; }
+    .proyecto p { color: var(--suave); }
+    @media (max-width: 860px) { .proyecto { grid-template-columns: 1fr; } }
 
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 5px solid rgba(255, 255, 255, 0.3);
-            margin: 0 auto 1rem;
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    /* Habilidades */
+    .grid-hab { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-hab h3 { margin: 0 0 4px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .grid-hab h3 i { color: var(--acento); }
 
-        .profile-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            border-radius: 50%;
-        }
+    /* Formacion */
+    .formacion { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .formacion h3 { margin: 0; font-size: 1rem; }
+    .formacion p { margin: 4px 0 0; color: var(--suave); font-size: .9rem; }
+    .estado { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-left: 6px; }
+    .estado.curso { background: #dbeafe; color: #1d4ed8; }
+    .estado.ok { background: #dcfce7; color: #15803d; }
+    [data-tema="dark"] .estado.curso { background: #1e3a8a; color: #bfdbfe; }
+    [data-tema="dark"] .estado.ok { background: #14532d; color: #bbf7d0; }
 
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            position: relative;
-            z-index: 1;
-        }
-
-        .nav {
-            background: #34495e;
-            padding: 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .nav li {
-            margin: 0;
-        }
-
-        .nav a {
-            display: block;
-            color: white;
-            text-decoration: none;
-            padding: 1rem 1.5rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav a::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .nav a:hover::before {
-            left: 100%;
-        }
-
-        .nav a:hover {
-            background: #3498db;
-            transform: translateY(-2px);
-        }
-
-        .content {
-            padding: 2rem;
-        }
-
-        .section {
-            margin-bottom: 3rem;
-            padding: 2rem;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .section:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .section h2 {
-            color: #2c3e50;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-            font-size: 1.8rem;
-            position: relative;
-        }
-
-        .section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -3px;
-            left: 0;
-            width: 50px;
-            height: 3px;
-            background: linear-gradient(90deg, #3498db, #2980b9);
-            border-radius: 2px;
-        }
-
-        .experience-item, .education-item {
-            margin-bottom: 1.5rem;
-            padding: 1.5rem;
-            background: #f8f9fa;
-            border-radius: 10px;
-            border-left: 4px solid #3498db;
-            transition: all 0.3s ease;
-        }
-
-        .experience-item:hover, .education-item:hover {
-            background: #e8f4fd;
-            transform: translateX(5px);
-        }
-
-        .experience-item h3, .education-item h3 {
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-        }
-
-        .date {
-            color: #7f8c8d;
-            font-weight: bold;
-            font-size: 0.9rem;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .skill-item {
-            background: linear-gradient(135deg, #3498db, #2980b9);
-            color: white;
-            padding: 1rem;
-            border-radius: 10px;
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-item::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
-            transform: rotate(45deg);
-            transition: all 0.5s;
-        }
-
-        .skill-item:hover::before {
-            animation: shimmer 0.8s;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
-        .skill-item:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
-        }
-
-        .contact-info {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            padding: 1rem;
-            background: #f8f9fa;
-            border-radius: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .contact-item:hover {
-            background: #e8f4fd;
-            transform: translateX(5px);
-        }
-
-        .contact-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #3498db, #2980b9);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 1rem;
-            color: white;
-            font-weight: bold;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 15px;
-            padding: 1.5rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            border: 1px solid #e1e8ed;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .project-card h3 {
-            color: #2c3e50;
-            margin-bottom: 1rem;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .tech-tag {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .footer {
-            background: #2c3e50;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 2rem;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                margin: 10px;
-                border-radius: 15px;
-            }
-            
-            .header {
-                padding: 2rem 1rem;
-            }
-            
-            .header h1 {
-                font-size: 2rem;
-            }
-            
-            .nav ul {
-                flex-direction: column;
-            }
-            
-            .content {
-                padding: 1rem;
-            }
-            
-            .section {
-                padding: 1.5rem;
-            }
-        }
-    </style>
+    /* Contacto */
+    .contacto { text-align: center; padding: 48px 24px; }
+    .contacto h2 { font-size: 2rem; margin: 0 0 8px; }
+    .contacto p { color: var(--suave); max-width: 520px; margin: 0 auto 24px; }
+    .contacto .botones { justify-content: center; }
+    footer { text-align: center; color: var(--suave); font-size: .85rem; padding: 28px 0 40px; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <div class="profile-img">
-                <img src="img/FotoPerfilDaniel.jpg" alt="Daniel Felipe Barrios Joaqui">
-            </div>
-            <h1>Daniel Felipe Barrios Joaqui</h1>
-            <p class="subtitle">Desarrollador backend & Ingeniero de Software</p>
-        </header>
 
-        <nav class="nav">
-            <ul>
-                <li><a href="#about">Acerca de</a></li>
-                <li><a href="#experience">Experiencia</a></li>
-                <li><a href="#education">Educación</a></li>
-                <li><a href="#skills">Habilidades</a></li>
-                <li><a href="#projects">Proyectos</a></li>
-                <li><a href="#contact">Contacto</a></li>
-            </ul>
-        </nav>
-
-        <main class="content">
-            <section id="about" class="section">
-                <h2>Acerca de Mí</h2>
-                <p>Soy un desarrollador apasionado por crear soluciones tecnológicas innovadoras. Con experiencia en desarrollo web moderno, bases de datos y metodologías ágiles. Me especializo en crear aplicaciones escalables y user-friendly que resuelven problemas reales del negocio.</p>
-                <p>Actualmente estudiante de Ingeniería de Software en UCompensar, combinando conocimientos teóricos sólidos con experiencia práctica en proyectos reales.</p>
-            </section>
-
-            <section id="experience" class="section">
-                <h2>Experiencia Profesional</h2>
-                
-                <div class="experience-item">
-                    <h3>Desarrollo de interfaces</h3>
-                    <p><strong></strong></p>
-                    <p class="date">Marzo 2023 - Presente</p>
-                    <p>Desarrollo de interfaces de usuario responsivas usando React.js y Vue.js. Colaboración en equipos ágiles para la entrega de proyectos web de alta calidad. Optimización de rendimiento y experiencia de usuario.</p>
-                </div>
-
-                <div class="experience-item">
-                    <h3>Desarrollo de sitios Web</h3>
-                    <p><strong></strong></p>
-                    <p class="date">Enero 2022 - Febrero 2023</p>
-                    <p>Desarrollo de sitios web personalizados para pequeñas y medianas empresas. Mantenimiento y actualización de sitios existentes. Consultoría en transformación digital.</p>
-                </div>
-
-                <div class="experience-item">
-                    <h3>Desarrollo de aplicaciones web</h3>
-                    <p><strong></strong></p>
-                    <p class="date">Julio 2021 - Diciembre 2021</p>
-                    <p>Apoyo en el desarrollo de aplicaciones web usando HTML, CSS, JavaScript y PHP. Participación en testing y debugging de aplicaciones. Documentación técnica de proyectos.</p>
-                </div>
-            </section>
-
-            <section id="education" class="section">
-                <h2>Educación</h2>
-                
-                <div class="education-item">
-                    <h3>Ingeniería de Software</h3>
-                    <p><strong>Universidad Compensar (UCompensar)</strong></p>
-                    <p class="date">2023 - 2025 (En curso)</p>
-                    <p>Enfoque en desarrollo de software, arquitectura de sistemas, bases de datos y metodologías de desarrollo ágil. Participación activa en proyectos académicos y hackathons.</p>
-                </div>
-
-                <div class="education-item">
-                    <h3>Técnico en Programación de Software</h3>
-                    <p><strong>SENA</strong></p>
-                    <p class="date">2018 - 2020</p>
-                    <p>Fundamentos de programación, desarrollo web, bases de datos y análisis de sistemas. Proyecto final: Sistema de gestión para PYMES.</p>
-                </div>
-
-                <div class="education-item">
-                    <h3>Bachiller Académico</h3>
-                    <p><strong>Colegio San Pepassss</strong></p>
-                    <p class="date">2012 - 2017</p>
-                    <p>Énfasis en matemáticas y ciencias. Participación en olimpiadas de programación y robótica.</p>
-                </div>
-            </section>
-
-            <section id="skills" class="section">
-                <h2>Habilidades Técnicas</h2>
-                <div class="skills-grid">
-                    <div class="skill-item">HTML5 & CSS3</div>
-                    <div class="skill-item">JavaScript ES6+</div>
-                    <div class="skill-item">React.js</div>
-                    <div class="skill-item">Python</div>
-                    <div class="skill-item">Node.js</div>
-                    <div class="skill-item">PHP</div>
-                    <div class="skill-item">MySQL</div>
-                    <div class="skill-item">MongoDB</div>
-                    <div class="skill-item">Git & GitHub</div>
-                    <div class="skill-item">WordPress</div>
-                    <div class="skill-item">Bootstrap</div>
-                    <div class="skill-item">APIs REST</div>
-                </div>
-            </section>
-
-            <section id="projects" class="section">
-                <h2>Proyectos Destacados</h2>
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <h3>Sistema de Gestión Estudiantil</h3>
-                        <p>Aplicación web completa para gestión de estudiantes, calificaciones y horarios. Desarrollado como proyecto universitario con metodología SCRUM.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">MySQL</span>
-                            <span class="tech-tag">Bootstrap</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <h3>E-commerce Responsivo</h3>
-                        <p>Tienda en línea completa con carrito de compras, sistema de pagos y panel administrativo. Optimizado para dispositivos móviles.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">PHP</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">MySQL</span>
-                            <span class="tech-tag">PayPal API</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <h3>App de Tareas Colaborativas</h3>
-                        <p>Aplicación de gestión de tareas en tiempo real con funcionalidades de chat y notificaciones. Arquitectura moderna con SPA.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Vue.js</span>
-                            <span class="tech-tag">Firebase</span>
-                            <span class="tech-tag">PWA</span>
-                            <span class="tech-tag">Socket.io</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="contact" class="section">
-                <h2>Información de Contacto</h2>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div>
-                            <strong>Email:</strong><br>
-                            DanielFelipe@email.com
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📱</div>
-                        <div>
-                            <strong>Teléfono:</strong><br>
-                            +57 300 123 4567
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div>
-                            <strong>Ubicación:</strong><br>
-                            Bogotá, Colombia
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">💼</div>
-                        <div>
-                            <strong>LinkedIn:</strong><br>
-                            linkedin.com/in/DanielFelipe
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">🐙</div>
-                        <div>
-                            <strong>GitHub:</strong><br>
-                            github.com/DanielFelipe
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">🌐</div>
-                        <div>
-                            <strong>Portfolio:</strong><br>
-                            Danie.com
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer class="footer">
-            <p>&copy; 2025 Daniel Felipe Barrios Joaqui. Desarrollador back con esfuerzo y mucho ☕</p>
-            <p>Hoja de vida interactiva - Proyecto académico UCompensar</p>
-        </footer>
+<nav>
+  <div class="contenedor">
+    <a href="#inicio" class="logo">daniel<span>.barrios</span></a>
+    <div class="menu">
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+      <button class="tema" id="tema" aria-label="Cambiar entre modo claro y oscuro"><i class="bi bi-moon-stars-fill"></i></button>
     </div>
+  </div>
+</nav>
 
-    <script>
-        // Navegación suave
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
+<main class="contenedor">
 
-        // Efecto de escritura en el título
-        const title = document.querySelector('.header h1');
-        const text = title.textContent;
-        title.textContent = '';
-        let i = 0;
+  <!-- Presentacion -->
+  <header class="hero" id="inicio">
+    <div>
+      <span class="disponible"><i class="bi bi-circle-fill"></i> Bogotá, Colombia · Abierto a nuevas oportunidades</span>
+      <h1>Hola, soy <span class="grad">Daniel Felipe Barrios</span></h1>
+      <div class="rol">// Desarrollador Cloud, RPA &amp; AI Analytics</div>
+      <p class="intro">Más de 2 años en entornos productivos construyendo automatizaciones serverless, pipelines OCR con IA generativa y bots empresariales sobre AWS y Google Cloud, para clientes corporativos en Colombia y Chile.</p>
+      <div class="botones">
+        <a class="btn primario" href="#contacto"><i class="bi bi-envelope"></i> Contáctame</a>
+        <a class="btn" href="https://www.linkedin.com/in/daniel-felipe-barrios-joaqui-521257270" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+        <a class="btn" href="https://github.com/Danielbarrios13" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+      </div>
+      <div class="cifras">
+        <div><b>2+</b><span>años en producción</span></div>
+        <div><b>3</b><span>nubes: GCP, AWS, Azure</span></div>
+        <div><b>CO · CL</b><span>clientes atendidos</span></div>
+      </div>
+    </div>
+    <div class="foto"><img src="img/daniel.jpg" alt="Foto de Daniel Felipe Barrios"></div>
+  </header>
 
-        function typeWriter() {
-            if (i < text.length) {
-                title.textContent += text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 100);
-            }
-        }
+  <!-- Experiencia -->
+  <section id="experiencia">
+    <div class="titulo"><span>01.</span><h2>Experiencia</h2></div>
+    <div class="linea">
+      <article class="tarjeta">
+        <div class="exp-cabecera">
+          <h3>Desarrollador Cloud, RPA &amp; AI Analytics · <span class="empresa">Davinci Technologies</span></h3>
+          <span class="fecha">Sep 2025 – Nov 2026</span>
+        </div>
+        <ul>
+          <li>Migré el pipeline OCR de Gemini 2.0 a 2.5 Flash en DEV, QA y producción antes del deadline de deprecación.</li>
+          <li>Desarrollé microservicios en Cloud Run con Python/Flask para procesamiento OCR con Gemini y Document AI.</li>
+          <li>Configuré bots en Automation Anywhere 360 para procesos de PQRS, gestión de correos y filing documental.</li>
+          <li>Resolví incidentes en producción con verificación por hash MD5 para garantizar la integridad del servicio.</li>
+          <li>Desplegué con Cloud Build, Cloud Tasks, Cloud Logging y Artifact Registry para clientes en Colombia y Chile.</li>
+        </ul>
+        <div class="chips"><span class="chip">GCP</span><span class="chip">Cloud Run</span><span class="chip">Python / Flask</span><span class="chip">Gemini</span><span class="chip">Document AI</span><span class="chip">Automation Anywhere 360</span><span class="chip">BigQuery</span></div>
+      </article>
 
-        // Iniciar efecto después de cargar la página
-        window.addEventListener('load', () => {
-            setTimeout(typeWriter, 1000);
-        });
+      <article class="tarjeta">
+        <div class="exp-cabecera">
+          <h3>Analista de Datos · <span class="empresa">ADL Digital Lab</span></h3>
+          <span class="fecha">Ene 2025 – Sep 2025</span>
+        </div>
+        <ul>
+          <li>Desarrollé automatizaciones e integraciones serverless en AWS (Lambda, API Gateway y CloudWatch).</li>
+          <li>Diseñé flujos automatizados que conectan Slack con servicios de AWS.</li>
+          <li>Creé scripts en Python para optimizar procesos internos y analicé datos con SQL para generar métricas.</li>
+          <li>Configuré monitoreo, logs y alertas para aplicaciones críticas.</li>
+        </ul>
+        <div class="chips"><span class="chip">AWS Lambda</span><span class="chip">API Gateway</span><span class="chip">CloudWatch</span><span class="chip">Python</span><span class="chip">SQL</span></div>
+      </article>
 
-        // Animación de aparición al hacer scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+      <article class="tarjeta">
+        <div class="exp-cabecera">
+          <h3>Desarrollador · <span class="empresa">Freelance</span></h3>
+          <span class="fecha">Ene 2023 – Actualidad</span>
+        </div>
+        <ul>
+          <li>Proyectos y automatizaciones a medida para entidades del sector financiero y bancario en Colombia.</li>
+          <li>Agentes de IA con modelos generativos para optimizar procesos empresariales.</li>
+          <li>Páginas web a medida con backend en Python e integración con bases de datos SQL.</li>
+          <li>Levantamiento de requerimientos directamente con clientes.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">IA generativa</span><span class="chip">SQL</span><span class="chip">Desarrollo web</span></div>
+      </article>
+    </div>
+  </section>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+  <!-- Proyectos -->
+  <section id="proyectos">
+    <div class="titulo"><span>02.</span><h2>Proyecto destacado</h2></div>
+    <article class="tarjeta proyecto">
+      <div>
+        <img src="img/techstore-tienda.jpg" alt="Tienda en línea de TechStore">
+        <div class="galeria">
+          <img src="img/techstore-panel.jpg" alt="Panel de inventario">
+          <img src="img/techstore-carrito.jpg" alt="Carrito de compras">
+          <img src="img/techstore-oscuro.jpg" alt="Modo oscuro">
+        </div>
+      </div>
+      <div>
+        <span class="etiqueta">Java · Spring Boot</span>
+        <h3>TechStore</h3>
+        <p>Sistema de gestión comercial para una tienda de tecnología: catálogo en línea con carrito, panel de inventario con indicadores y alertas de stock bajo, y control de acceso por roles.</p>
+        <ul style="color:var(--suave);padding-left:18px">
+          <li>API REST con Spring Boot 3, JPA y Bean Validation</li>
+          <li>Contraseñas con BCrypt y bloqueo tras 3 intentos fallidos</li>
+          <li>Permisos por rol validados en el servidor (401 / 403)</li>
+          <li>Subida de imágenes, modo claro/oscuro y pruebas con JUnit</li>
+        </ul>
+        <div class="chips"><span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">MySQL</span><span class="chip">Bootstrap 5</span><span class="chip">JavaScript</span></div>
+        <div class="botones"><a class="btn primario" href="https://github.com/Danielbarrios13/techstore" target="_blank" rel="noopener"><i class="bi bi-github"></i> Ver código</a></div>
+      </div>
+    </article>
+  </section>
 
-        document.querySelectorAll('.section').forEach(section => {
-            section.style.opacity = '0';
-            section.style.transform = 'translateY(30px)';
-            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(section);
-        });
-    </script>
+  <!-- Habilidades -->
+  <section id="habilidades">
+    <div class="titulo"><span>03.</span><h2>Habilidades</h2></div>
+    <div class="grid-hab">
+      <div class="tarjeta"><h3><i class="bi bi-cloud"></i> Cloud</h3>
+        <div class="chips"><span class="chip">Cloud Run</span><span class="chip">BigQuery</span><span class="chip">Cloud Build</span><span class="chip">Cloud Tasks</span><span class="chip">Cloud Logging</span><span class="chip">Cloud SQL</span><span class="chip">Artifact Registry</span><span class="chip">AWS Lambda</span><span class="chip">API Gateway</span><span class="chip">CloudWatch</span><span class="chip">S3</span><span class="chip">Azure</span></div></div>
+      <div class="tarjeta"><h3><i class="bi bi-code-slash"></i> Lenguajes</h3>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">C++</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+      <div class="tarjeta"><h3><i class="bi bi-stars"></i> IA &amp; OCR</h3>
+        <div class="chips"><span class="chip">Gemini</span><span class="chip">Document AI</span><span class="chip">Prompt Engineering</span><span class="chip">Modelos generativos</span></div></div>
+      <div class="tarjeta"><h3><i class="bi bi-robot"></i> RPA</h3>
+        <div class="chips"><span class="chip">Automation Anywhere 360</span></div></div>
+      <div class="tarjeta"><h3><i class="bi bi-database"></i> Bases de datos</h3>
+        <div class="chips"><span class="chip">BigQuery</span><span class="chip">Cloud SQL</span><span class="chip">MySQL</span><span class="chip">phpMyAdmin</span></div></div>
+      <div class="tarjeta"><h3><i class="bi bi-tools"></i> Herramientas</h3>
+        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">Postman</span><span class="chip">Linux / Bash</span><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip">Looker Studio</span><span class="chip">Power BI</span></div></div>
+    </div>
+  </section>
+
+  <!-- Formacion -->
+  <section id="formacion">
+    <div class="titulo"><span>04.</span><h2>Formación</h2></div>
+    <div class="formacion">
+      <div class="tarjeta"><h3>Ingeniería de Software <span class="estado curso">En curso</span></h3><p>Universidad Compensar · 2026 – actualidad</p></div>
+      <div class="tarjeta"><h3>Tecnología en Desarrollo de Aplicaciones Web y Móviles <span class="estado curso">En curso</span></h3><p>Universidad Compensar</p></div>
+      <div class="tarjeta"><h3>Tecnología en Análisis y Desarrollo de Software <span class="estado curso">En curso</span></h3><p>SENA</p></div>
+      <div class="tarjeta"><h3>Técnica Profesional en Programación de Aplicaciones de Software <span class="estado ok">Graduado</span></h3><p>Universidad Compensar · 2024</p></div>
+      <div class="tarjeta"><h3>Certificaciones</h3><p>Java Foundations y Java Fundamentals – Oracle Academy<br>Git y GitHub Profesional – Platzi</p></div>
+      <div class="tarjeta"><h3>Idiomas</h3><p>Español nativo · Inglés intermedio</p></div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <div class="tarjeta contacto">
+      <h2>¿Trabajamos juntos?</h2>
+      <p>Estoy abierto a oportunidades en cloud, automatización, RPA e IA aplicada. Escríbeme y te respondo pronto.</p>
+      <div class="botones">
+        <a class="btn primario" href="mailto:pipefelipebarrios@gmail.com"><i class="bi bi-envelope"></i> pipefelipebarrios@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/daniel-felipe-barrios-joaqui-521257270" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+        <a class="btn" href="https://github.com/Danielbarrios13" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Daniel Felipe Barrios Joaqui · Bogotá, Colombia</footer>
+
+<script>
+  // Boton de modo claro / oscuro (la eleccion se recuerda en el navegador)
+  (function () {
+    var boton = document.getElementById("tema");
+    function pintar() {
+      var oscuro = document.documentElement.getAttribute("data-tema") === "dark";
+      boton.innerHTML = '<i class="bi bi-' + (oscuro ? "sun-fill" : "moon-stars-fill") + '"></i>';
+    }
+    boton.addEventListener("click", function () {
+      var nuevo = document.documentElement.getAttribute("data-tema") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-tema", nuevo);
+      try { localStorage.setItem("tema", nuevo); } catch (e) {}
+      pintar();
+    });
+    pintar();
+  })();
+</script>
 </body>
 </html>
