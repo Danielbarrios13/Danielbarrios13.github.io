@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Felipe Barrios · Cloud, RPA & AI Developer</title>
+<meta name="description" content="Desarrollador Python en Bogotá: automatización, OCR con IA generativa, Google Cloud y AWS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--panel:#0e1320;--line:#1c2436;--text:#e8ecf4;--muted:#8a94a8;--accent:#5ef2c8;--accent2:#7c8cff;--warm:#ffb86b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;z-index:0}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;backdrop-filter:blur(10px);background:rgba(7,9,15,.55);border-bottom:1px solid rgba(255,255,255,.04)}
+.logo{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;padding:120px 6vw 60px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.08em;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(40px,6.4vw,88px);line-height:1;letter-spacing:-.03em;font-weight:700}
+h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed{font-family:'JetBrains Mono',monospace;font-size:clamp(16px,1.6vw,20px);color:var(--muted);margin:26px 0 34px;min-height:1.6em}
+.typed b{color:var(--text);font-weight:500}
+.caret{display:inline-block;width:9px;height:1.1em;background:var(--accent);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn.primary{background:var(--accent);color:#04130e}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(94,242,200,.35)}
+.btn.ghost{border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent2)}
+.photo{justify-self:center;position:relative;width:min(340px,80vw);aspect-ratio:1}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:28px;filter:saturate(1.05);position:relative;z-index:2;transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .15s}
+.photo::before{content:"";position:absolute;inset:-14px;border-radius:36px;background:conic-gradient(from var(--a,0deg),var(--accent),var(--accent2),var(--warm),var(--accent));animation:spin 6s linear infinite;filter:blur(18px);opacity:.55}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+section{padding:110px 6vw}
+.kicker{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:13px;letter-spacing:.1em;margin-bottom:12px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,52px);letter-spacing:-.02em;line-height:1.05;margin-bottom:46px;max-width:780px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.stat .n{font-family:'Space Grotesk',sans-serif;font-size:46px;font-weight:700;color:var(--accent)}
+.stat p{color:var(--muted);font-size:14px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .3s,border-color .3s;transform-style:preserve-3d}
+.card:hover{border-color:rgba(94,242,200,.5)}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(94,242,200,.1);color:var(--accent);font-size:22px;margin-bottom:18px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:21px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.projects{display:grid;gap:22px}
+.proj{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:34px;align-items:center}
+.proj .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent2);margin-bottom:8px}
+.proj h3{font-family:'Space Grotesk',sans-serif;font-size:28px;margin-bottom:12px}
+.proj p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{font-family:'JetBrains Mono',monospace;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--text)}
+.proj a.link{color:var(--accent);font-weight:600}
+.flow{background:#080b14;border:1px solid var(--line);border-radius:18px;padding:22px;font-family:'JetBrains Mono',monospace;font-size:13px}
+.flow .row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.node{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.arrow{flex:1;height:2px;background:linear-gradient(90deg,var(--line),var(--accent));position:relative;overflow:hidden}
+.arrow::after{content:"";position:absolute;top:-2px;left:-20%;width:20%;height:6px;border-radius:3px;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:flow 1.8s linear infinite}
+@keyframes flow{to{left:100%}}
+.stack{display:flex;flex-wrap:wrap;gap:12px}
+.stack span{padding:12px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:500}
+.timeline{border-left:1px solid var(--line);margin-left:8px}
+.ti{position:relative;padding:0 0 34px 30px}
+.ti::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.ti .when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+.ti h4{font-family:'Space Grotesk',sans-serif;font-size:19px;margin:4px 0}
+.ti p{color:var(--muted);font-size:15px}
+.contact{text-align:center;padding:140px 6vw}
+.contact h2{margin:0 auto 26px}
+.contact p{color:var(--muted);margin-bottom:34px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:900px){.hero,.proj{grid-template-columns:1fr}.photo{order:-1;width:220px}.stats{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:1fr}nav ul{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="grain"></div>
+<nav><div class="logo">&lt;daniel.barrios /&gt;</div><ul><li><a href="#servicios">Servicios</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#stack">Stack</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+<main>
+<header class="hero">
+  <div>
+    <div class="tag">DISPONIBLE PARA PROYECTOS · BOGOTÁ, COLOMBIA</div>
+    <h1>Automatizo lo que hoy<br>se hace <span class="grad">a mano.</span></h1>
+    <div class="typed"><b>&gt;</b> <span id="tw"></span><span class="caret"></span></div>
+    <div class="cta"><a class="btn primary" href="#contacto">Hablemos de tu proyecto</a><a class="btn ghost" href="#proyectos">Ver proyectos</a></div>
+  </div>
+  <div class="photo" id="photo"><img src="foto.jpg" alt="Daniel Felipe Barrios Joaqui"></div>
+</header>
+
+<section>
+  <div class="stats reveal">
+    <div class="stat"><div class="n" data-to="2">0</div><p>años en entornos productivos</p></div>
+    <div class="stat"><div class="n" data-to="2">0</div><p>países con clientes: Colombia y Chile</p></div>
+    <div class="stat"><div class="n" data-to="3">0</div><p>nubes: Google Cloud, AWS y Azure</p></div>
+    <div class="stat"><div class="n" data-to="7">0</div><p>semestre de Ingeniería de Software</p></div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="kicker">01 · SERVICIOS</div>
+  <h2 class="reveal">Soluciones concretas para empresas que quieren ahorrar horas de trabajo.</h2>
+  <div class="services">
+    <div class="card reveal"><div class="ic">⌘</div><h3>Lectura de documentos con IA</h3><p>Extraigo datos de facturas, formularios y PDFs con Gemini y Document AI, y los dejo listos en tu hoja de cálculo o base de datos.</p></div>
+    <div class="card reveal"><div class="ic">⚙</div><h3>Automatización y RPA</h3><p>Bots en Automation Anywhere 360 y flujos en Python que conectan correo, hojas de cálculo y sistemas internos.</p></div>
+    <div class="card reveal"><div class="ic">☁</div><h3>APIs y despliegue en la nube</h3><p>Servicios en Python (Flask, FastAPI) y Java (Spring Boot) desplegados en Cloud Run, Lambda y contenedores.</p></div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="kicker">02 · PROYECTOS</div>
+  <h2 class="reveal">Trabajo real, no solo ejercicios.</h2>
+  <div class="projects">
+    <article class="proj reveal">
+      <div>
+        <div class="meta">PYTHON · GEMINI · GOOGLE SHEETS</div>
+        <h3>Invoice OCR to Sheets</h3>
+        <p>Servicio que recibe facturas en PDF o imagen, extrae proveedor, NIT, fecha y totales con Gemini 2.5 Flash, y agrega la fila a Google Sheets. Listo para Cloud Run.</p>
+        <div class="chips"><span>Python</span><span>Flask</span><span>Gemini API</span><span>gspread</span><span>Docker</span></div>
+        <a class="link" href="https://github.com/Danielbarrios13/invoice-ocr-to-sheets" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+      <div class="flow"><div class="row"><span class="node">factura.pdf</span><span class="arrow"></span><span class="node">Gemini 2.5</span></div><div class="row"><span class="node">JSON</span><span class="arrow"></span><span class="node">Google Sheets</span></div></div>
+    </article>
+    <article class="proj reveal">
+      <div>
+        <div class="meta">GOOGLE CLOUD · PRODUCCIÓN</div>
+        <h3>Pipeline OCR para sector financiero</h3>
+        <p>Microservicios en Cloud Run que procesan documentos con Gemini y Document AI. Migré el modelo de Gemini 2.0 a 2.5 Flash en DEV, QA y producción antes de su fecha de retiro, con verificación de integridad por hash MD5.</p>
+        <div class="chips"><span>Cloud Run</span><span>Document AI</span><span>Cloud Tasks</span><span>Cloud Build</span><span>BigQuery</span></div>
+      </div>
+      <div class="flow"><div class="row"><span class="node">Documento</span><span class="arrow"></span><span class="node">Cloud Tasks</span></div><div class="row"><span class="node">Cloud Run</span><span class="arrow"></span><span class="node">Document AI</span></div><div class="row"><span class="node">Resultado</span><span class="arrow"></span><span class="node">BigQuery</span></div></div>
+    </article>
+    <article class="proj reveal">
+      <div>
+        <div class="meta">JAVA · SPRING BOOT · MYSQL</div>
+        <h3>TechStore</h3>
+        <p>Gestión comercial para una tienda de tecnología: catálogo con carrito, inventario con alertas de stock, punto de venta con IVA y control de acceso por roles. API REST documentada con Swagger.</p>
+        <div class="chips"><span>Java 17</span><span>Spring Boot</span><span>JPA</span><span>BCrypt</span><span>JUnit</span></div>
+        <a class="link" href="https://github.com/Danielbarrios13/techstore" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+      <div class="flow"><div class="row"><span class="node">Cliente</span><span class="arrow"></span><span class="node">API REST</span></div><div class="row"><span class="node">Roles 401/403</span><span class="arrow"></span><span class="node">MySQL</span></div></div>
+    </article>
+    <article class="proj reveal">
+      <div>
+        <div class="meta">RPA · AUTOMATION ANYWHERE 360</div>
+        <h3>Bots para sector salud</h3>
+        <p>Configuración y soporte de bots para gestión de PQRS, lectura de correos y archivo documental, con atención de incidentes en producción.</p>
+        <div class="chips"><span>Automation Anywhere 360</span><span>Correo</span><span>Archivo documental</span></div>
+      </div>
+      <div class="flow"><div class="row"><span class="node">Correo</span><span class="arrow"></span><span class="node">Bot A360</span></div><div class="row"><span class="node">Clasificación</span><span class="arrow"></span><span class="node">Archivo</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="kicker">03 · STACK</div>
+  <h2 class="reveal">Herramientas con las que trabajo a diario.</h2>
+  <div class="stack reveal">
+    <span>Python</span><span>Java</span><span>SQL</span><span>Flask</span><span>Spring Boot</span><span>Google Cloud Run</span><span>BigQuery</span><span>Cloud Build</span><span>AWS Lambda</span><span>API Gateway</span><span>Gemini</span><span>Document AI</span><span>Automation Anywhere 360</span><span>Docker</span><span>Git</span><span>Linux</span><span>Looker Studio</span>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="kicker">04 · EXPERIENCIA Y ESTUDIOS</div>
+  <h2 class="reveal">Formación técnica y experiencia en producción.</h2>
+  <div class="timeline reveal">
+    <div class="ti"><div class="when">2025 — HOY</div><h4>Desarrollador Cloud, RPA e IA</h4><p>Consultora tecnológica. OCR con IA generativa, bots RPA y despliegues en Google Cloud para clientes en Colombia y Chile.</p></div>
+    <div class="ti"><div class="when">2025</div><h4>Analista de Datos</h4><p>Laboratorio digital. Automatizaciones serverless en AWS, integraciones con Slack y métricas con SQL.</p></div>
+    <div class="ti"><div class="when">2023 — HOY</div><h4>Desarrollador freelance</h4><p>Automatizaciones, agentes de IA y sitios con backend en Python para clientes del sector financiero.</p></div>
+    <div class="ti"><div class="when">EN CURSO</div><h4>Ingeniería de Software · Universidad Compensar</h4><p>Séptimo semestre. Técnico Profesional en Programación de Aplicaciones de Software y Tecnólogo en Desarrollo de Aplicaciones Web y Móviles.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="kicker">05 · CONTACTO</div>
+  <h2 class="reveal">¿Tienes un proceso que te quita horas? Lo automatizamos.</h2>
+  <p>Respondo el mismo día. Español nativo, inglés B2.</p>
+  <div class="cta" style="justify-content:center">
+    <a class="btn primary" href="mailto:pipefelipebarrios@gmail.com">pipefelipebarrios@gmail.com</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/daniel-felipe-barrios-joaqui-521257270" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/Danielbarrios13" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+<footer>© 2026 Daniel Felipe Barrios Joaqui · Bogotá, Colombia</footer>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c=document.getElementById('bg');
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));
+const s=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(60,1,.1,100);cam.position.z=9;
+const g=new THREE.IcosahedronGeometry(3,2);
+const wire=new THREE.LineSegments(new THREE.WireframeGeometry(g),new THREE.LineBasicMaterial({color:0x5ef2c8,transparent:true,opacity:.22}));
+const pts=new THREE.Points(g,new THREE.PointsMaterial({color:0x7c8cff,size:.07}));
+const grp=new THREE.Group();grp.add(wire,pts);grp.position.x=3.2;s.add(grp);
+const N=900,pos=new Float32Array(N*3);for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*40;
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.03,transparent:true,opacity:.6}));s.add(stars);
+let mx=0,my=0,sy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('scroll',()=>{sy=scrollY});
+function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();grp.position.x=w<900?0:3.2}
+addEventListener('resize',size);size();
+function loop(t){
+  const k=t*.0002;
+  grp.rotation.y=k+mx*.6;grp.rotation.x=k*.6+my*.4;
+  grp.position.y=-sy*.004;grp.scale.setScalar(1+Math.sin(t*.001)*.03);
+  stars.rotation.y=k*.2;
+  r.render(s,cam);
+  if(!reduce)requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+<script>
+const words=['pipelines OCR con Gemini y Document AI','bots RPA en Automation Anywhere 360','APIs en Python desplegadas en Cloud Run','automatizaciones que conectan correo y hojas de cálculo'];
+let wi=0,ci=0,del=false;const tw=document.getElementById('tw');
+(function type(){const w=words[wi];tw.textContent=w.slice(0,ci);
+ if(!del&&ci<w.length){ci++;setTimeout(type,45)}else if(!del){del=true;setTimeout(type,1600)}
+ else if(ci>0){ci--;setTimeout(type,22)}else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');
+ e.target.querySelectorAll('[data-to]').forEach(n=>{const to=+n.dataset.to;let v=0;const t=setInterval(()=>{v++;n.textContent=v+(to===2&&n.closest('.stat')===n.closest('.stats').children[0]?'+':'');if(v>=to)clearInterval(t)},120)});io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.card').forEach(cd=>{cd.addEventListener('pointermove',e=>{const b=cd.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;cd.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});cd.addEventListener('pointerleave',()=>cd.style.transform='')});
+const ph=document.getElementById('photo');ph.addEventListener('pointermove',e=>{const b=ph.getBoundingClientRect();ph.querySelector('img').style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*16+'deg');ph.querySelector('img').style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*16+'deg')});
+ph.addEventListener('pointerleave',()=>{const i=ph.querySelector('img');i.style.setProperty('--ry','0deg');i.style.setProperty('--rx','0deg')});
+</script>
+</body>
+</html>
